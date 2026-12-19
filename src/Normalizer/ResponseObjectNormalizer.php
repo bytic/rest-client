@@ -23,7 +23,7 @@ class ResponseObjectNormalizer
     /**
      * @inheritDoc
      */
-    public function denormalize($data, $type, $format = null, array $context = [])
+    public function denormalize($data, $type, $format = null, array $context = []): object
     {
         return (object)$data;
     }
@@ -31,7 +31,7 @@ class ResponseObjectNormalizer
     /**
      * @inheritDoc
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization($data, $type, $format = null, array $context = []): bool
     {
         return $format === 'json' && $type == stdClass::class;
     }
@@ -39,18 +39,21 @@ class ResponseObjectNormalizer
     /**
      * @inheritDoc
      */
-    public function normalize($object, $format = null, array $context = [])
+    public function normalize($object, $format = null, array $context = []): ?\ArrayObject
     {
-        $object;
-        // TODO: Implement normalize() method.
+        return null;
     }
 
     /**
      * @inheritDoc
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization($data, $format = null, array $context = []): bool
     {
-        $data;
-        // TODO: Implement supportsNormalization() method.
+        return false;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return $format === 'json' ? [stdClass::class => true] : [];
     }
 }
