@@ -1,5 +1,7 @@
 # ByTIC REST
 
+Supports PHP 7.4 and 8.x, PSR-7 1.x and 2.x, and Symfony Serializer 5.x through 8.x.
+Each Symfony version also requires a compatible PHP version; Symfony 8 requires PHP 8.4 or newer.
 
 ### Inspiration
 * https://github.com/dingo/api

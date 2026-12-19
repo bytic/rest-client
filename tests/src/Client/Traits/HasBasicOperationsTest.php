@@ -5,6 +5,8 @@ namespace ByTIC\RestClient\Tests\Client\Traits;
 use ByTIC\RestClient\Client\BaseClient;
 use ByTIC\RestClient\Client\Configuration\Configuration;
 use ByTIC\RestClient\Tests\AbstractTest;
+use GuzzleHttp\Psr7\Response;
+use Http\Mock\Client;
 
 /**
  * Class HasBasicOperationsTest
@@ -18,7 +20,9 @@ class HasBasicOperationsTest extends AbstractTest
             ->setHost('jsonplaceholder.typicode.com')
             ->addFormatSupport('json');
 
-        $client = new BaseClient(null, $config);
+        $httpClient = new Client();
+        $httpClient->addResponse(new Response(200, ['Content-Type' => 'application/json'], '{"title":"delectus aut autem"}'));
+        $client = new BaseClient($httpClient, $config);
         $response = $client->get('/todos/1');
         self::assertInstanceOf(\stdClass::class, $response);
         self::assertSame('delectus aut autem', $response->title);
