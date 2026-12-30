@@ -1,16 +1,33 @@
 language: php
 
-php:
-  - 7.2
-  - 7.3
-  - 7.4
-  - 8.0
-  - 8.1
+jobs:
+  include:
+    - php: 7.4
+      env: SYMFONY=^5.0 PSR=^1.0
+    - php: 7.4
+      env: SYMFONY=^5.0 PSR=^2.0
+    - php: 8.0
+      env: SYMFONY=^5.0 PSR=^2.0
+    - php: 8.1
+      env: SYMFONY=^6.0 PSR=^1.0
+    - php: 8.1
+      env: SYMFONY=^6.0 PSR=^2.0
+    - php: 8.2
+      env: SYMFONY=^7.0 PSR=^1.0
+    - php: 8.2
+      env: SYMFONY=^7.0 PSR=^2.0
+    - php: 8.4
+      env: SYMFONY=^8.0 PSR=^1.0
+    - php: 8.4
+      env: SYMFONY=^8.0 PSR=^2.0
+    - php: 8.5
+      env: SYMFONY=^8.0 PSR=^2.0
 
 before_script:
-  - composer install --no-interaction
+  - composer require --no-update "symfony/serializer:${SYMFONY}" "psr/http-message:${PSR}"
+  - composer update --no-interaction --no-plugins
 
 script:
   - vendor/bin/phpunit --coverage-clover=coverage.xml
   - wget https://scrutinizer-ci.com/ocular.phar
-  - php ocular.phar code-coverage:upload  --format=php-clover coverage.xml
+  - php ocular.phar code-coverage:upload --format=php-clover coverage.xml
